@@ -1,0 +1,87 @@
+%==============================================================================
+% This template was created by Sneha Narayan as a CS 202 Math of 
+% CS Solution Template in Fall of 2024.
+% Conrado Peña Lemes is using it to take notes in it as he liked the format
+% And the original template said that we could modify it as we wanted
+%==============================================================================
+
+% UPDATE THESE FIELDS EVERYTIME
+\newcommand{\homeworktitle}{Apr 9 Notes}
+\newcommand{\myname}{Conrado Peña Lemes}
+\newcommand{\timespent}{2.5 Hours}
+\newcommand{\myCollaborators}{}
+
+\documentclass[12pt]{article}
+
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{latexsym}
+\usepackage{hyperref}        % for including hyperlinks in your documents
+\usepackage{parskip}         % I prefer paragraphs without an indented first line
+\usepackage{mathtools}
+
+% Miscellaneous document configuration choices
+\hbadness=10000          % Disable "underfull hbox" warnings.
+
+% Page margin sizes
+\usepackage[left=1in, right=1in, top=1.3in, bottom=1in]{geometry}
+\setlength{\headheight}{1pt}
+\headsep=0.5in           % Distance from header to body.
+%\skip\footins=4ex       % Space above first footnote.
+
+% Pager header contents. This has to come after the margin stuff above.
+\usepackage{fancyhdr}    % very common package for customizing page headers and footers
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{CS220 - \homeworktitle{}\\
+        Time Spent: \timespent}
+\rhead{\myname \\ Collaborators: \myCollaborators}
+% Define Threesim which means roughly equal to or roughly equivalent to in the Cryptography contex
+\newcommand*{\threesim}{%
+\mathrel{\vcenter{\offinterlineskip
+\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}}}}
+
+% Define the way to create boxes for things like Encrypt and KeyGen, format is:  
+%                \[ \fbox{\begin{library} \end{library}} \] 
+%                   if you want to add more then simply add a % \ % (make sure these 3 are in different lines) after the fbox but before the \] and copy the fbox, 
+
+% This should be inside of the document as otherwise vscode will not suggest it
+\newenvironment{library}[1]{%
+  \begin{minipage}{1in}\vspace*{-1pc}
+    \begin{tabbing}xx\=xx\=xx\=\kill\\\colorbox{lightgray}{#1}\\[0.5em]}
+  {\end{tabbing}\end{minipage}}
+
+\begin{document}
+\underline{\textbf{Electricity!}}\\
+\begin{itemize}
+  \item Voltage
+  \item Current
+  \item Resistance
+\end{itemize}
+
+\underline{Voltage}: what it means to us\begin{itemize}
+  \item (Arduino always uses 5V)
+  \item Voltage is energy ready to go
+\end{itemize}
+\underline{Current:} how fast the electrons moves as a result of stored Voltage\\
+\underline{Resistance:} blocks the electrons from moving and slows things down. Also referred to as: how much the material that the electrons move through slows them down\\
+Electricity is electrons moving in a wire, think of as a necklace of beads.\\
+Voltage then is how badly the electrons want to go from the source voltage to ground \\
+\\ 
+Even if electrons do the moving, due to history, we pretend that there are positive charges moving instead. We imagine that there are little positively charged particles moving from the + end of the power supply to the - or ground \\\\
+If we have a 5V power supply, that means that we have 5V of energy that is being applied to the moving charges. How fast do they move? Depends on resistance. If resistance really is 0 ohms (physically not real), then speed (which is measured in amps) is infinite.\\ Realistically how fast does it go?\\\\
+Ohm's Law
+\begin{itemize}
+  \item Voltage = $current * resistance$
+  \item $V = I * R$
+  \item or $I = \frac{V}{R}$
+\end{itemize}
+How fast do they go? $\frac{V}{R}$
+
+
+In reality, power supplies can only handle speed up to a certain point, in other words, current that is too high (charges moving too quickly) is something that a power supply just cant handle. Current will max out, or it will drop, or the power supply will overheat
+
+A 5V, 2A power supply means: 
+It applies 5V of pent-up energy ready to go for positive charges to move, but they cant go any faster than 2A. Thats the speed limit.\\\\ Voltage is always relative to something else, so a 5V powersupply means there are 5V of energy from the + lead to the - lead 
+\end{document}

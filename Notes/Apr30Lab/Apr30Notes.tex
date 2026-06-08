@@ -1,0 +1,65 @@
+%==============================================================================
+% This template was created by Sneha Narayan as a CS 202 Math of 
+% CS Solution Template in Fall of 2024.
+% Conrado Peña Lemes is using it to take notes in it as he liked the format
+% And the original template said that we could modify it as we wanted
+%==============================================================================
+
+% UPDATE THESE FIELDS EVERYTIME
+\newcommand{\homeworktitle}{Apr 9 Notes}
+\newcommand{\myname}{Conrado Peña Lemes}
+\newcommand{\timespent}{2.5 Hours}
+\newcommand{\myCollaborators}{}
+
+\documentclass[12pt]{article}
+
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{latexsym}
+\usepackage{hyperref}        % for including hyperlinks in your documents
+\usepackage{parskip}         % I prefer paragraphs without an indented first line
+\usepackage{mathtools}
+
+% Miscellaneous document configuration choices
+\hbadness=10000          % Disable "underfull hbox" warnings.
+
+% Page margin sizes
+\usepackage[left=1in, right=1in, top=1.3in, bottom=1in]{geometry}
+\setlength{\headheight}{1pt}
+\headsep=0.5in           % Distance from header to body.
+%\skip\footins=4ex       % Space above first footnote.
+
+% Pager header contents. This has to come after the margin stuff above.
+\usepackage{fancyhdr}    % very common package for customizing page headers and footers
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{CS220 - \homeworktitle{}\\
+        Time Spent: \timespent}
+\rhead{\myname \\ Collaborators: \myCollaborators}
+% Define Threesim which means roughly equal to or roughly equivalent to in the Cryptography contex
+\newcommand*{\threesim}{%
+\mathrel{\vcenter{\offinterlineskip
+\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}}}}
+
+% Define the way to create boxes for things like Encrypt and KeyGen, format is:  
+%                \[ \fbox{\begin{library} \end{library}} \] 
+%                   if you want to add more then simply add a % \ % (make sure these 3 are in different lines) after the fbox but before the \] and copy the fbox, 
+
+% This should be inside of the document as otherwise vscode will not suggest it
+\newenvironment{library}[1]{%
+  \begin{minipage}{1in}\vspace*{-1pc}
+    \begin{tabbing}xx\=xx\=xx\=\kill\\\colorbox{lightgray}{#1}\\[0.5em]}
+  {\end{tabbing}\end{minipage}}
+
+\begin{document}
+Voltage could be pent up energy, but it is how ready am I to pass energy through me, current is how fast that moves\\\\Why use LED instead of lightbulbs?\begin{itemize}
+  \item Much cheaper
+  \item Much more energy efficient
+\end{itemize}
+Catch: leds are rated for $\approx 2V$ But we have 5V!\\
+So you need to add a resistor to handle that difference
+
+SO the best idea for how to know how to connect more complex components we want to use Omhs law with the voltage that we want for the component (depending on the data sheet) so then we use Omhs law to define how big of a resistor you need\\\\Voltage dividers, we have sensors that change resistance based on what they sense for example we have a light sensor, when light on it is high, resistance is low and when light is low resistance is high. Great! Lets use the arduino to measure resistance changes but the arduino measures voltage so we need to measure resistance indirectly by measuring voltage 
+So the trick is to use a second fixed resistor which is roughly at the middle of the values for the sensor that varies resistnace
+\end{document}

@@ -1,0 +1,61 @@
+%==============================================================================
+% This template was created by Sneha Narayan as a CS 202 Math of 
+% CS Solution Template in Fall of 2024.
+% Conrado Peña Lemes is using it to take notes in it as he liked the format
+% And the original template said that we could modify it as we wanted
+%==============================================================================
+
+% UPDATE THESE FIELDS EVERYTIME
+\newcommand{\homeworktitle}{Apr 9 Notes}
+\newcommand{\myname}{Conrado Peña Lemes}
+\newcommand{\timespent}{2.5 Hours}
+\newcommand{\myCollaborators}{}
+
+\documentclass[12pt]{article}
+
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{latexsym}
+\usepackage{hyperref}        % for including hyperlinks in your documents
+\usepackage{parskip}         % I prefer paragraphs without an indented first line
+\usepackage{mathtools}
+
+% Miscellaneous document configuration choices
+\hbadness=10000          % Disable "underfull hbox" warnings.
+
+% Page margin sizes
+\usepackage[left=1in, right=1in, top=1.3in, bottom=1in]{geometry}
+\setlength{\headheight}{1pt}
+\headsep=0.5in           % Distance from header to body.
+%\skip\footins=4ex       % Space above first footnote.
+
+% Pager header contents. This has to come after the margin stuff above.
+\usepackage{fancyhdr}    % very common package for customizing page headers and footers
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{CS220 - \homeworktitle{}\\
+        Time Spent: \timespent}
+\rhead{\myname \\ Collaborators: \myCollaborators}
+% Define Threesim which means roughly equal to or roughly equivalent to in the Cryptography contex
+\newcommand*{\threesim}{%
+\mathrel{\vcenter{\offinterlineskip
+\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}}}}
+
+% Define the way to create boxes for things like Encrypt and KeyGen, format is:  
+%                \[ \fbox{\begin{library} \end{library}} \] 
+%                   if you want to add more then simply add a % \ % (make sure these 3 are in different lines) after the fbox but before the \] and copy the fbox, 
+
+% This should be inside of the document as otherwise vscode will not suggest it
+\newenvironment{library}[1]{%
+  \begin{minipage}{1in}\vspace*{-1pc}
+    \begin{tabbing}xx\=xx\=xx\=\kill\\\colorbox{lightgray}{#1}\\[0.5em]}
+  {\end{tabbing}\end{minipage}}
+
+\begin{document}
+Finite state machines
+
+We can connect the arduino to the laptop where in the laptop code we do not need to use any particular language, we can use any that we want, python is an easy solution for it, but it can be whatever we want if we want to use scheme \\ There is a queue of 64 bytes that is defined by something that is not us, it might be the arduino, it might be the USB port we do not know.\\
+On the python library read blocks until it reads something \\
+Do not use !!! in arduino serial monitor as it wont work until we unplug it and then plug it back in 
+\end{document}

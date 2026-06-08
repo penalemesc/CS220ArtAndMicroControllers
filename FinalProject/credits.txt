@@ -1,0 +1,27 @@
+All of the code in these programs was written by CPL. Each individual file (that requires it) has most of the credit, I do not credit the creators of the libraries used rather the resources that helped me get them working in the files. However here is a full glossary of all resources consulted: 
+* Bodmer - Creator of the TFT_eSPI library 
+* Carleton College Makerspace's Aaron Heidgerken-Greene and Marshall Johnson.
+* The following youtube videos: https://www.youtube.com/watch?v=U4jOFLFNZBI
+  https://www.youtube.com/watch?v=-h9Vm0Ow_Is
+  https://www.youtube.com/watch?v=sRGXQg7028A 
+ The combined explanation of how Bodmer, Aaron, Marshall and the youtube videos linked above, helped me is as follows:
+    Some of the methods used (for the screen handling code in KioskDragon and BathroomDragon) were created
+    with the help of me looking at the Makerspace Carl-o-Gotchi. Its code can be found here: 
+    https://github.com/CC-IS/24-001-Carlogotchi
+    Also the idea of using platformio to build this code was given to me by the Makerspace's 
+    fifth year  (Marshall) as I spent 4 hours trying to get the code to run from the Arduino IDE and it was not possible.
+    Additionally I spent a lot of hours looking at the Bodmer/TFT_eSPI github issues section
+    where I found some good solutions to my problems (like why my sprite was getting smeared
+    with the previous sprites in the animation). All credits for the TFT_eSPI library goes to 
+    them. Their github page for this library can be found here: https://github.com/Bodmer/TFT_eSPI
+* Dave Musicant - I found old code from the class online and used it to create my music playing code, as well as how to do serial communication between the Arduino, my laptop and the two ESP's. 
+* This youtube video: https://www.youtube.com/watch?v=xf71dRBRP6o from which I got the idea to use an array to store the songs that my code plays 
+* My Chemical Romance for their song "Teenagers" which I used for this project, here's a link to their youtube video for it: https://www.youtube.com/watch?v=pBqhUarhaAU
+* Nicki Minaj for her song "Starships" used for this project. Here's a link to her youtube video for it: https://www.youtube.com/watch?v=1leBfFXHWp0
+* El Reja for his song "Soltero Hasta La Tumba" which was used for this project. Here's a link to his youtube video for it: https://www.youtube.com/watch?v=WU8mX5YSrY4
+* Daniel Garcia, creator of the FastLED library https://github.com/fastled/fastled 
+* The following youtube video: https://www.youtube.com/watch?v=zj3sa5HV2Bg which is where I learnt how to use the LED ring 
+* Conor McGrann who made the signs that say "place figure here" with the pointed arrows for me 
+* Stephen Mohring and Andrea Van Engelenhoven for their help in the construction of the physical structure of my project where Stephen helped with the application of plaster, fake grass, sand, and base design of the full structure; and Andrea helped with the wood used for the project as well as painting the structure.
+* All of the animations and drawings present in the screens were created by me (CPL) using PyxelEdit, a software for the creation of pixelart with which I already was familiar by the time I started this project.
+* https://www.reddit.com/r/arduino/comments/1ikvckd/no_serial_data_when_building_uploading_via/ for helping me figure out how to get the serial console to work with platformio

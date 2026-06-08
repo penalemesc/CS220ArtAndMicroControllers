@@ -1,0 +1,128 @@
+%==============================================================================
+% This template was created by Sneha Narayan as a CS 202 Math of 
+% CS Solution Template in Fall of 2024.
+% Conrado Peña Lemes is using it to take notes in it as he liked the format
+% And the original template said that we could modify it as we wanted
+%==============================================================================
+
+% UPDATE THESE FIELDS EVERYTIME
+\newcommand{\homeworktitle}{Apr 7 Notes}
+\newcommand{\myname}{Conrado Peña Lemes}
+\newcommand{\timespent}{2.5 Hours}
+\newcommand{\myCollaborators}{}
+
+\documentclass[12pt]{article}
+
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{latexsym}
+\usepackage{hyperref}        % for including hyperlinks in your documents
+\usepackage{parskip}         % I prefer paragraphs without an indented first line
+\usepackage{mathtools}
+
+% Miscellaneous document configuration choices
+\hbadness=10000          % Disable "underfull hbox" warnings.
+
+% Page margin sizes
+\usepackage[left=1in, right=1in, top=1.3in, bottom=1in]{geometry}
+\setlength{\headheight}{1pt}
+\headsep=0.5in           % Distance from header to body.
+%\skip\footins=4ex       % Space above first footnote.
+
+% Pager header contents. This has to come after the margin stuff above.
+\usepackage{fancyhdr}    % very common package for customizing page headers and footers
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{CS220 - \homeworktitle{}\\
+        Time Spent: \timespent}
+\rhead{\myname \\ Collaborators: \myCollaborators}
+% Define Threesim which means roughly equal to or roughly equivalent to in the Cryptography contex
+\newcommand*{\threesim}{%
+\mathrel{\vcenter{\offinterlineskip
+\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}}}}
+
+% Define the way to create boxes for things like Encrypt and KeyGen, format is:  
+%                \[ \fbox{\begin{library} \end{library}} \] 
+%                   if you want to add more then simply add a % \ % (make sure these 3 are in different lines) after the fbox but before the \] and copy the fbox, 
+
+% This should be inside of the document as otherwise vscode will not suggest it
+\newenvironment{library}[1]{%
+  \begin{minipage}{1in}\vspace*{-1pc}
+    \begin{tabbing}xx\=xx\=xx\=\kill\\\colorbox{lightgray}{#1}\\[0.5em]}
+  {\end{tabbing}\end{minipage}}
+
+\begin{document}
+For the first quiz we need to be able to replicate the arduino code for the first assingment. \\ We can bring in a cheat sheet that is 4x6 inches, we need to use the lines as they are intended \\ The second part is about choosing the proper type of pin for the correct component, so like analog, digital, etc.
+\\
+\\
+\underline{\textbf{Analog/Digital/Pins}}
+\begin{itemize}
+    \item digitalWrite - turns on a particular pin to HIGH or LOW\\ digitalWrite(8, HIGH) (number is pin, HIGH is value). HIGH = 5V, LOW = 0V
+    \item digitalRead - give it a pin and it will read the signal at a pin, and return HIGH (1) or LOW (0)\\ 
+    - If the signal is greater than 2.5v it goes HIGH\\
+    - If the signal is $\leq$ 2.5 $\rightarrow$ LOW\\
+    Uses an analog to digital converter (hardware), often referred to as ADC
+    \item analogRead (on the analog pins only)\\
+    - Reads a signal, and returns a value in the range $0 \longleftrightarrow 1023$, depending on voltage\\
+    - 0v $ \longleftrightarrow$ 0\\
+    - 5V $\longleftrightarrow$ 1023
+    \item analogWrite - it emits alternating 0v and 5v pulses, the number you supply is the fraction of the time the pulses are high\\ 
+    analogWrite(9, 240) (pin, value that is close to 255, which is the maximum power that we can have)\\
+    analogWrite(9, 20) is going to be mostly low and occasionally is going to go up\\
+    This process is referred to as pulse width management \underline{\textbf{(PWM)}}
+\end{itemize}
+\underline{\textbf{Which pins do what?}}
+\\
+THe pins on the sides are the original ones from the arduino, we should ignore them.
+\underline{Digital pins:} (D)0 - (D)53 We can do:
+\begin{itemize}
+    \item digitalWrite
+    \item digitalRead
+\end{itemize}
+Caveats to digital pins: 
+\begin{itemize}
+    \item pin 13 connected to the built-in LED (generally don't use 13, unless for that)
+    \item pins 0 and 1 overlap with laptop communication (generally want to avoid those also)
+    \item Only some of the digital pins can do PWM, they are pins D2 - D13, and also D44 - D46 (again avoid D13 except for built-in LED)
+\end{itemize}
+\underline{Analog Pins:} A0-A15\begin{itemize}
+    \item Can read analog signals and give you a number 
+    \item analogRead works
+    \item you can also use digitalRead/digitalWrite, but why? There is no need to do it and it might cause issues
+\end{itemize}
+\underline{Tone:} needs to output a particular frequency\\
+\underline{Frequency} - how often a pulse happens.\\ PWM controls how much of the time the signal is high, but that is different from how often it cycles from LOW to HIGH to LOW again, this is what tone does.\\
+Tone does this by using arduino timers, they are little clocks in the arduino that it can use to manage the signal. 
+\\\\\\\\
+We got servos! It is like a motor but is electronically controlled, motors are good for spinning, servos are better at being given exact directions such as "go here"\\
+We got 2 types:
+\begin{itemize}
+    \item positional - value you give it determines position, it is sort of related to angles, but also not
+    \item Continous rotation (CR) this one the servo just spins, the value you give it determines speed and direction. So for example 90ish in the write is approx not moving, larger numbers typically mean spin clockwise and the smaller means spin counter clockwise 
+\end{itemize}
+
+To use them in arduino, we need to include the servo library, We create a servo object by calling: "Servo $<nameOfServo>$;"\\ Then we attach it to a given pin through $<nameOfServo>.attach(<pin>)$\\
+Then we can move it through $<nameOfServo>.write(<position>)$, and then we need to add a delay otherwise it wont work as intended.
+\\
+When pluggin them in: 3 Wires the color vary\begin{itemize}
+    \item orange/red/-ish - voltage
+    \item brown/black-ish - ground
+    \item directly match 3 pins on our Arduino
+\end{itemize}
+
+\underline{More about pins}\\
+It turns out that the servo library sends pulses to the servos to control them.\\
+It is not the same kind as PWM. Its kind of like tone in that the servo library sends its own kind of pulse signal.\\
+Like the tone Library it uses built in timers to do this. \\ There are 6 built-in timers on the arduino mega that we are using. \\ Our servo library, if you are using PWM for something else, if you are using 1 to 12 servos, the servo will disable pins 44 - 46 for PWM since they would use the same internal timers \\
+Servos can go on any digital pin, but they use timers (see charts in studio) which can collide with other things that use timers, for example in the case of our tone library it uses timer 2. The documentation for the library will define which timer it uses, it does not matter on hardware, only on the library
+\\
+You can only analogWrite to a PWM pin 
+
+
+
+
+
+
+
+\end{document}

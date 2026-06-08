@@ -1,0 +1,59 @@
+%==============================================================================
+% This template was created by Sneha Narayan as a CS 202 Math of 
+% CS Solution Template in Fall of 2024.
+% Conrado Peña Lemes is using it to take notes in it as he liked the format
+% And the original template said that we could modify it as we wanted
+%==============================================================================
+
+% UPDATE THESE FIELDS EVERYTIME
+\newcommand{\homeworktitle}{Apr 9 Notes}
+\newcommand{\myname}{Conrado Peña Lemes}
+\newcommand{\timespent}{2.5 Hours}
+\newcommand{\myCollaborators}{}
+
+\documentclass[12pt]{article}
+
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{latexsym}
+\usepackage{hyperref}        % for including hyperlinks in your documents
+\usepackage{parskip}         % I prefer paragraphs without an indented first line
+\usepackage{mathtools}
+
+% Miscellaneous document configuration choices
+\hbadness=10000          % Disable "underfull hbox" warnings.
+
+% Page margin sizes
+\usepackage[left=1in, right=1in, top=1.3in, bottom=1in]{geometry}
+\setlength{\headheight}{1pt}
+\headsep=0.5in           % Distance from header to body.
+%\skip\footins=4ex       % Space above first footnote.
+
+% Pager header contents. This has to come after the margin stuff above.
+\usepackage{fancyhdr}    % very common package for customizing page headers and footers
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{CS220 - \homeworktitle{}\\
+        Time Spent: \timespent}
+\rhead{\myname \\ Collaborators: \myCollaborators}
+% Define Threesim which means roughly equal to or roughly equivalent to in the Cryptography contex
+\newcommand*{\threesim}{%
+\mathrel{\vcenter{\offinterlineskip
+\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}\vskip-.35ex\hbox{$\sim$}}}}
+
+% Define the way to create boxes for things like Encrypt and KeyGen, format is:  
+%                \[ \fbox{\begin{library} \end{library}} \] 
+%                   if you want to add more then simply add a % \ % (make sure these 3 are in different lines) after the fbox but before the \] and copy the fbox, 
+
+% This should be inside of the document as otherwise vscode will not suggest it
+\newenvironment{library}[1]{%
+  \begin{minipage}{1in}\vspace*{-1pc}
+    \begin{tabbing}xx\=xx\=xx\=\kill\\\colorbox{lightgray}{#1}\\[0.5em]}
+  {\end{tabbing}\end{minipage}}
+
+\begin{document}
+The delay causes the arduino to not do anything for the amount of time that we specify, and we loose all sense of responsiveness with it. \\
+We can use timing to make it happen instead of. we can use milis() what it does is it gives us the number of miliseconds that have occured from the clock in the arduino from some point before the program started executing, it doesn't necesarily matter what it is. 
+If the time between the last time that I turned on the beeper (which we keep track through a flag) is larger than my interval, I switch the beeper on to be in its opposite state 
+\end{document}
